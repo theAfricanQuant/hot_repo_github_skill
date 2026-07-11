@@ -101,6 +101,10 @@ npx hot-github-repo-skill --no-navbar       # skip updating _quarto.yml
 
 The skill ships with the original slide-deck CSS and JavaScript as static assets and renders them around your data. The output is a single self-contained HTML file that Quarto copies unchanged into `_site/`.
 
+## Use from an AI harness
+
+See `SKILL.md` for OpenCode / Claude / Kilocode integration. The skill can be cloned into `~/.config/opencode/skills/hot-github-repo-skill/` and invoked with phrases like "generate hot github repos".
+
 ## License
 
 MIT
