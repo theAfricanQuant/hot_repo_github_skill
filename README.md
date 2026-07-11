@@ -103,7 +103,21 @@ The skill ships with the original slide-deck CSS and JavaScript as static assets
 
 ## Use from an AI harness
 
-See `SKILL.md` for OpenCode / Claude / Kilocode integration. The skill can be cloned into `~/.config/opencode/skills/hot-github-repo-skill/` and invoked with phrases like "generate hot github repos".
+You have two choices:
+
+1. **Direct npx command** — any AI agent can run:
+   ```bash
+   npx hot-github-repo-skill --init
+   npx hot-github-repo-skill
+   ```
+
+2. **Install as an AI skill** — so OpenCode / Claude / Kilocode auto-load it from triggers:
+   ```bash
+   npx hot-github-repo-skill --install-skill
+   ```
+   This copies `SKILL.md` to `~/.config/opencode/skills/hot-github-repo-skill/`.
+
+See `SKILL.md` for trigger phrases and full workflow.
 
 ## License
 

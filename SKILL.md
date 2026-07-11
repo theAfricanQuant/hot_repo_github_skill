@@ -35,16 +35,22 @@ npx github:theAfricanQuant/hot_github_repo_skill --init
 npx github:theAfricanQuant/hot_github_repo_skill
 ```
 
-### Option B: Install as an OpenCode skill
+### Option B: Install as an AI-harness skill (no clone)
 
-1. Clone or symlink this repo into your OpenCode skills directory:
+Run the self-installer. It copies `SKILL.md` into `~/.config/opencode/skills/hot-github-repo-skill/`:
 
-   ```bash
-   git clone git@github.com:theAfricanQuant/hot_github_repo_skill.git \
-     ~/.config/opencode/skills/hot-github-repo-skill
-   ```
+```bash
+npx hot-github-repo-skill --install-skill
+```
 
-2. OpenCode will load `SKILL.md` automatically when a trigger phrase is detected.
+OpenCode / compatible harnesses will load the skill automatically when a trigger phrase is detected.
+
+### Option C: Install by cloning
+
+```bash
+git clone git@github.com:theAfricanQuant/hot_github_repo_skill.git \
+  ~/.config/opencode/skills/hot-github-repo-skill
+```
 
 ## Workflow
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const YAML = require('yaml');
 const { showLogo } = require('../lib/logo');
@@ -85,6 +86,13 @@ function args() {
     else if (a === '--no-navbar') flags.noNavbar = true;
     else if (a === '--data') flags.data = argv[++i];
     else if (a === '--output') flags.output = argv[++i];
+    else if (a === '--install-skill') {
+      flags.installSkill = true;
+      const next = argv[i + 1];
+      if (next && !next.startsWith('--')) {
+        flags.skillsDir = argv[++i];
+      }
+    }
     else if (a.startsWith('--')) flags[a.replace(/^--/, '')] = true;
     else positional.push(a);
   }
@@ -99,17 +107,35 @@ Generate a scroll-snap "Hot GitHub Repos" slide deck for any project.
 When a _quarto.yml is detected, the navbar is updated automatically.
 
 Options:
-  --init, -i        Create a sample hot-repos.yml data file
-  --data <file>     Use a custom data file (default: ./hot-repos.yml)
-  --output <file>   Output HTML path (default: ./hot-github-repos.html)
-  --no-navbar       Do not update _quarto.yml navbar
-  --help, -h        Show this help
+  --init, -i              Create a sample hot-repos.yml data file
+  --data <file>           Use a custom data file (default: ./hot-repos.yml)
+  --output <file>         Output HTML path (default: ./hot-github-repos.html)
+  --no-navbar             Do not update _quarto.yml navbar
+  --install-skill [dir]   Install the AI skill into your harness (default: ~/.config/opencode/skills/)
+  --help, -h              Show this help
 
 Examples:
   npx hot-github-repo-skill --init
   npx hot-github-repo-skill
   npx hot-github-repo-skill --data repos.yml --output goodies/repos.html
+  npx hot-github-repo-skill --install-skill
 `);
+}
+
+function installSkill(targetDir) {
+  const skillName = 'hot-github-repo-skill';
+  const destDir = targetDir
+    ? path.resolve(targetDir, skillName)
+    : path.resolve(os.homedir(), '.config/opencode/skills', skillName);
+  const src = path.join(__dirname, '..', 'SKILL.md');
+  if (!fs.existsSync(src)) {
+    console.error('SKILL.md not found in package.');
+    process.exit(1);
+  }
+  fs.mkdirSync(destDir, { recursive: true });
+  fs.copyFileSync(src, path.join(destDir, 'SKILL.md'));
+  console.log(`Installed AI skill to: ${destDir}`);
+  console.log('OpenCode / compatible harnesses will now load this skill automatically.');
 }
 
 async function main() {
@@ -117,6 +143,11 @@ async function main() {
 
   if (flags.help) {
     printHelp();
+    process.exit(0);
+  }
+
+  if (flags.installSkill) {
+    installSkill(flags.skillsDir);
     process.exit(0);
   }
 
