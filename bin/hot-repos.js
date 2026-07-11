@@ -93,7 +93,7 @@ function args() {
 
 function printHelp() {
   console.log(`
-Usage: npx hot-repo-github-skill [options]
+Usage: npx hot-github-repo-skill [options]
 
 Generate a scroll-snap "Hot GitHub Repos" slide deck for any project.
 When a _quarto.yml is detected, the navbar is updated automatically.
@@ -106,9 +106,9 @@ Options:
   --help, -h        Show this help
 
 Examples:
-  npx hot-repo-github-skill --init
-  npx hot-repo-github-skill
-  npx hot-repo-github-skill --data repos.yml --output goodies/repos.html
+  npx hot-github-repo-skill --init
+  npx hot-github-repo-skill
+  npx hot-github-repo-skill --data repos.yml --output goodies/repos.html
 `);
 }
 
@@ -133,13 +133,13 @@ async function main() {
     }
     fs.writeFileSync(dataFile, SAMPLE_DATA, 'utf-8');
     console.log(`Created sample data file: ${dataFile}`);
-    console.log('Edit it, then run: npx hot-repo-github-skill');
+    console.log('Edit it, then run: npx hot-github-repo-skill');
     process.exit(0);
   }
 
   if (!fs.existsSync(dataFile)) {
     console.log(`No data file found at ${dataFile}`);
-    console.log('Run `npx hot-repo-github-skill --init` to create a sample.');
+    console.log('Run `npx hot-github-repo-skill --init` to create a sample.');
     process.exit(1);
   }
 

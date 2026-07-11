@@ -1,4 +1,4 @@
-# hot-repo-github-skill
+# hot-github-repo-skill
 
 Generate a scroll-snap **Hot GitHub Repos** slide deck for your Quarto website, blog, book, or any other project.
 
@@ -9,13 +9,13 @@ No install required — run it with `npx`.
 In your project directory:
 
 ```bash
-npx hot-repo-github-skill --init
+npx hot-github-repo-skill --init
 ```
 
 That creates a `hot-repos.yml` data file. Edit it with your repos, then run:
 
 ```bash
-npx hot-repo-github-skill
+npx hot-github-repo-skill
 ```
 
 The skill will:
@@ -90,11 +90,11 @@ sponsor:
 ## CLI options
 
 ```bash
-npx hot-repo-github-skill --init            # create sample hot-repos.yml
-npx hot-repo-github-skill                   # generate hot-github-repos.html
-npx hot-repo-github-skill --data repos.yml  # use a custom data file
-npx hot-repo-github-skill --output goodies/repos.html
-npx hot-repo-github-skill --no-navbar       # skip updating _quarto.yml
+npx hot-github-repo-skill --init            # create sample hot-repos.yml
+npx hot-github-repo-skill                   # generate hot-github-repos.html
+npx hot-github-repo-skill --data repos.yml  # use a custom data file
+npx hot-github-repo-skill --output goodies/repos.html
+npx hot-github-repo-skill --no-navbar       # skip updating _quarto.yml
 ```
 
 ## How it works

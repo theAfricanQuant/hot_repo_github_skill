@@ -1,10 +1,10 @@
 {
-  "name": "hot-repo-github-skill",
+  "name": "hot-github-repo-skill",
   "version": "0.1.0",
   "description": "Generate a Hot GitHub Repos slide deck for your Quarto site (or any project)",
   "main": "lib/generator.js",
   "bin": {
-    "hot-repo-github-skill": "bin/hot-repos.js",
+    "hot-github-repo-skill": "bin/hot-repos.js",
     "hot-repos": "bin/hot-repos.js"
   },
   "scripts": {
@@ -26,7 +26,16 @@
   "files": [
     "bin/",
     "lib/",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theAfricanQuant/hot_github_repo_skill.git"
+  },
+  "homepage": "https://github.com/theAfricanQuant/hot_github_repo_skill#readme",
+  "bugs": {
+    "url": "https://github.com/theAfricanQuant/hot_github_repo_skill/issues"
+  },
   "license": "MIT"
 }
