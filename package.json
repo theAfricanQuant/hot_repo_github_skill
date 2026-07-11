@@ -1,0 +1,32 @@
+{
+  "name": "hot-repo-github-skill",
+  "version": "0.1.0",
+  "description": "Generate a Hot GitHub Repos slide deck for your Quarto site (or any project)",
+  "main": "lib/generator.js",
+  "bin": {
+    "hot-repo-github-skill": "bin/hot-repos.js",
+    "hot-repos": "bin/hot-repos.js"
+  },
+  "scripts": {
+    "test": "node bin/hot-repos.js --help"
+  },
+  "keywords": [
+    "quarto",
+    "github",
+    "report",
+    "cli",
+    "slide-deck"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "yaml": "^2.5.0"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md"
+  ],
+  "license": "MIT"
+}
